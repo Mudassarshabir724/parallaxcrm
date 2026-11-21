@@ -12,10 +12,12 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const [megaClosed, setMegaClosed] = useState(false);
 
   useEffect(() => {
     setOpen(false);
     setMobileSection(null);
+    setMegaClosed(true);
   }, [pathname]);
 
   useEffect(() => {
@@ -68,7 +70,18 @@ export default function Header() {
                   About Us
                 </Link>
               </li>
-              <li className="has-mega">
+              <li
+                className={`has-mega${megaClosed ? " is-closed" : ""}`}
+                onMouseEnter={() => setMegaClosed(false)}
+                onFocus={() => setMegaClosed(false)}
+                onClick={(e) => {
+                  const link = e.target.closest("a");
+                  if (link) {
+                    setMegaClosed(true);
+                    link.blur();
+                  }
+                }}
+              >
                 <Link href="/services" className={servicesActive ? "active" : ""}>
                   Services
                   <Icon name="chevron" size={14} />

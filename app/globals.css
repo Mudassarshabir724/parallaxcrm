@@ -354,6 +354,12 @@ a.topbar-item:hover {
   visibility: visible;
   transform: none;
 }
+.has-mega.is-closed .mega {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+}
 .mega-inner {
   max-width: var(--container);
   margin-inline: auto;
