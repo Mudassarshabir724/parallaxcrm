@@ -16,20 +16,20 @@ export default function PrivacyPage() {
           <article className="prose">
             <p>
               This policy explains how {site.name} collects and uses information when you visit this
-              website, submit a form or use the chat assistant. It does not describe how we handle
+              website, email us or use the chat assistant. It does not describe how we handle
               protected health information for clients, which is governed by business associate
               agreements and HIPAA.
             </p>
             <h2>Information we collect</h2>
             <p>
-              We collect the information you choose to give us, such as your name, email address,
-              phone number, specialty and message. We also collect basic technical data such as
+              We collect the information you choose to give us, such as your name, email address
+              and the contents of your message. We also collect basic technical data such as
               browser type, pages visited and approximate location, through standard server logs and
               analytics tools.
             </p>
             <h2>Please do not send patient information</h2>
             <p>
-              The contact form and the chat assistant are not designed for protected health
+              Email and the chat assistant are not designed for protected health
               information. Do not include patient names, diagnoses or other identifiers in your
               messages.
             </p>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             </p>
             <h2>Contact</h2>
             <p>
-              Questions about this policy can be sent to {site.email} or by phone at {site.phone}.
+              Questions about this policy can be sent to {site.email}.
             </p>
           </article>
         </div>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Icon from "@/components/Icons";
-import ContactForm from "@/components/ContactForm";
 import { Faq, SectionHead, CheckList } from "@/components/ui";
 import { services } from "@/lib/services";
 import { specialties } from "@/lib/specialties";
@@ -278,33 +277,18 @@ export default function Home() {
       </section>
 
       <section className="section section-tint" id="contact">
-        <div className="container contact-split">
-          <div>
-            <h2>When should you contact us?</h2>
-            <p>
-              If you are unsure where to turn for billing help, now is a good time to talk. We
-              serve providers across the United States and are well versed in federal and state
-              requirements. Tell us about your practice and we will respond with a free review of
-              your current billing.
-            </p>
-            <ul className="contact-list">
-              <li>
-                <Icon name="phone" size={20} />
-                <a href={site.phoneHref}>{site.phone}</a>
-              </li>
-              <li>
-                <Icon name="mail" size={20} />
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </li>
-              <li>
-                <Icon name="clock" size={20} />
-                <span>{site.hours}</span>
-              </li>
-            </ul>
-          </div>
-          <div className="form-card">
-            <ContactForm compact />
-          </div>
+        <div className="container contact-block">
+          <h2>When should you contact us?</h2>
+          <p>
+            If you are unsure where to turn for billing help, now is a good time to talk. We serve
+            providers across the United States and are well versed in federal and state
+            requirements. Email us about your practice and we will respond with a free review of
+            your current billing.
+          </p>
+          <a className="contact-email" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={26} />
+            <span>{site.email}</span>
+          </a>
         </div>
       </section>
 

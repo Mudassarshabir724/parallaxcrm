@@ -19,28 +19,6 @@ export default function Footer() {
             ParallaxRCM brings certified coding, disciplined follow up and clear reporting to
             practices of every size, so providers can concentrate on patient care.
           </p>
-          <ul className="footer-social">
-            <li>
-              <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">
-                Facebook
-              </a>
-            </li>
-            <li>
-              <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">
-                YouTube
-              </a>
-            </li>
-            <li>
-              <a href={site.social.x} target="_blank" rel="noopener noreferrer">
-                X
-              </a>
-            </li>
-          </ul>
         </div>
 
         <div>
@@ -72,24 +50,8 @@ export default function Footer() {
           <h3 className="footer-title">Contact us</h3>
           <ul className="footer-contact">
             <li>
-              <Icon name="phone" size={18} />
-              <a href={site.phoneHref}>{site.phone}</a>
-            </li>
-            <li>
               <Icon name="mail" size={18} />
               <a href={`mailto:${site.email}`}>{site.email}</a>
-            </li>
-            <li>
-              <Icon name="pin" size={18} />
-              <span>
-                {site.address[0]}
-                <br />
-                {site.address[1]}
-              </span>
-            </li>
-            <li>
-              <Icon name="clock" size={18} />
-              <span>{site.hours}</span>
             </li>
           </ul>
         </div>

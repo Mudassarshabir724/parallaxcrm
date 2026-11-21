@@ -70,7 +70,7 @@ export default function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          text: `I could not reach the assistant just now. Please call us at ${site.phone} or use the contact form and our team will get back to you.`,
+          text: `I could not reach the assistant just now. Please email ${site.email} and our team will get back to you.`,
         },
       ]);
     } finally {

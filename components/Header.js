@@ -44,14 +44,6 @@ export default function Header() {
             <Icon name="mail" size={15} />
             <span>{site.email}</span>
           </a>
-          <span className="topbar-item topbar-hours">
-            <Icon name="clock" size={15} />
-            <span>{site.hours}</span>
-          </span>
-          <a href={site.phoneHref} className="topbar-item topbar-phone">
-            <Icon name="phone" size={15} />
-            <span>Call now: {site.phone}</span>
-          </a>
         </div>
       </div>
 
@@ -203,9 +195,6 @@ export default function Header() {
           <Link href="/contact-us" className="btn btn-primary btn-block">
             Book a consultation
           </Link>
-          <a href={site.phoneHref} className="mobile-phone">
-            <Icon name="phone" size={18} /> {site.phone}
-          </a>
         </nav>
       </div>
     </header>

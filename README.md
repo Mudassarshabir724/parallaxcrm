@@ -15,14 +15,14 @@ npm run build && npm start     # production
 
 - 55 pages: home, about, services, blog, contact, legal, 11 service pages, 23 specialty pages, 13 blog posts and a Nevada page. Every URL matches the sitemap you supplied.
 - `app/sitemap.js` and `app/robots.js` generate `/sitemap.xml` and `/robots.txt`.
-- Chat assistant: floating button at the bottom left of the home page. The browser calls `/api/chat`, which calls Gemini on the server so the key never reaches the client. Model id is `gemini-3.5-flash-lite` and can be changed with `GEMINI_MODEL`.
-- Contact form posts to `/api/contact`. It currently logs the lead on the server. Connect it to email or a CRM where the TODO is.
+- Chat assistant: floating button at the bottom right of the home page. The browser calls `/api/chat`, which calls Gemini on the server so the key never reaches the client. Model id is `gemini-3.5-flash-lite` and can be changed with `GEMINI_MODEL`.
+- Contact is email only, shown on the home page and the contact page. There is no form and no contact API route.
 
 ## Edit content
 
 | What | Where |
 | --- | --- |
-| Phone, email, address, hours, social links, chat pages | `lib/site.js` |
+| Email, chat pages | `lib/site.js` |
 | Service pages | `lib/services.js` |
 | Specialty pages | `lib/specialties.js` |
 | Blog posts | `lib/blog.js` |
@@ -32,7 +32,7 @@ npm run build && npm start     # production
 
 ## Before launch
 
-1. Replace the placeholder phone, email and address in `lib/site.js`.
+1. Replace the placeholder email in `lib/site.js`.
 2. Review the four commitment figures in `lib/site.js` and keep only claims you can support.
 3. Add real client testimonials and case results if you have them.
 4. Have a lawyer review the privacy policy and terms.
