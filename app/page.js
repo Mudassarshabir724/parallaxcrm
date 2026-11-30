@@ -3,7 +3,8 @@ import Icon from "@/components/Icons";
 import { Faq, SectionHead, CheckList } from "@/components/ui";
 import { services } from "@/lib/services";
 import { specialties } from "@/lib/specialties";
-import { homeFaqs, whyChoose, outsourcingBenefits, scribeTypes } from "@/lib/faqs";
+import { homeFaqs, whyChoose, outsourcingBenefits, scribeTypes, extraServices, techPoints, featured, whyBilling } from "@/lib/faqs";
+import { testimonials } from "@/lib/testimonials";
 import { commitments, site } from "@/lib/site";
 
 export const metadata = {
@@ -161,6 +162,14 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <div className="extras">
+            <p>Also available</p>
+            <ul className="tags">
+              {extraServices.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -221,21 +230,38 @@ export default function Home() {
           </div>
           <div className="split-aside">
             <div className="panel-dark">
-              <h3>Need patients as well as payments?</h3>
+              <h3>Billing that stays connected</h3>
               <p>
-                Our digital marketing team builds practice websites, local search visibility and
-                advertising campaigns designed for healthcare.
+                Work from anywhere and see the same numbers we do. Our workflows are built to share
+                data, not hide it.
               </p>
-              <ul className="panel-list">
-                <li>Website design and development</li>
-                <li>Search and local listings</li>
-                <li>Paid search and social ads</li>
-                <li>Review and reputation support</li>
+              <ul className="panel-points">
+                {techPoints.map(([t, d]) => (
+                  <li key={t}>
+                    <strong>{t}</strong>
+                    <span>{d}</span>
+                  </li>
+                ))}
               </ul>
-              <Link href="/digital-marketing" className="btn btn-light">
-                Explore digital marketing
-              </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="container">
+          <SectionHead
+            title="Grow your practice beyond billing"
+            lead="Patients find providers online. Our web and marketing team helps you be the one they choose."
+          />
+          <div className="svc-grid svc-grid-4">
+            {featured.map(([t, d]) => (
+              <Link href="/digital-marketing" key={t} className="svc">
+                <h3>{t}</h3>
+                <p>{d}</p>
+                <span className="svc-more">Learn more</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -254,6 +280,47 @@ export default function Home() {
                   <span>{c.label}</span>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {testimonials.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <SectionHead title="Client feedback" />
+            <div className="benefit-grid">
+              {testimonials.map((t) => (
+                <figure key={t.name} className="quote">
+                  <blockquote>{t.quote}</blockquote>
+                  <figcaption>
+                    <strong>{t.name}</strong>
+                    {t.role && <span>{t.role}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="section section-tint">
+        <div className="container split">
+          <div className="split-text">
+            <h2>Why medical billing is important for your practice</h2>
+            {whyBilling.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
+          <div className="split-aside">
+            <div className="callout">
+              <h3>What accurate billing protects</h3>
+              <ul className="callout-list">
+                <li>Your reimbursement for every service</li>
+                <li>Your cash flow and ability to invest</li>
+                <li>Your standing with payers</li>
+                <li>Your relationship with patients</li>
+              </ul>
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import Icon from "@/components/Icons";
 import { PageHero, SectionHead, Faq, CtaBand, CheckList, PostCard } from "@/components/ui";
 import { services, getService } from "@/lib/services";
 import { specialties, getSpecialty, specialtyFaqs } from "@/lib/specialties";
-import { posts, getPost, formatDate } from "@/lib/blog";
+import { posts, getPost, formatDate, takeaways } from "@/lib/blog";
 import { local } from "@/lib/local";
 
 export const dynamicParams = false;
@@ -93,6 +93,36 @@ function ServicePage({ s }) {
         </div>
       </section>
 
+      {s.offerings && (
+        <section className="section section-tint">
+          <div className="container">
+            <SectionHead
+              title={`What our ${s.title.toLowerCase()} service includes`}
+              lead="Each engagement is scoped to your practice. These are the core tasks our team takes on."
+            />
+            <CheckList items={s.offerings} columns />
+          </div>
+        </section>
+      )}
+
+      {s.importance && (
+        <section className="section">
+          <div className="container split">
+            <div className="split-text">
+              <h2>{s.importanceTitle}</h2>
+              <p>{s.importanceLead}</p>
+              <CheckList items={s.importance} />
+            </div>
+            <div className="split-aside">
+              <div className="callout">
+                <h3>Why use a specialist partner</h3>
+                <p>{s.partner}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section section-tint">
         <div className="container">
           <SectionHead title={`How our ${s.title.toLowerCase()} process works`} />
@@ -108,14 +138,30 @@ function ServicePage({ s }) {
         </div>
       </section>
 
-      <section className="section">
+      {s.risks && (
+        <section className="section">
+          <div className="container">
+            <SectionHead title={s.risksTitle} />
+            <div className="benefit-grid">
+              {s.risks.map((r) => (
+                <div key={r.t}>
+                  <h3>{r.t}</h3>
+                  <p>{r.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="section section-tint">
         <div className="container faq-wrap">
           <SectionHead title="Questions about this service" />
           <Faq items={s.faqs} />
         </div>
       </section>
 
-      <section className="section section-tint">
+      <section className="section">
         <div className="container">
           <SectionHead title="Other services" />
           <div className="svc-grid svc-grid-3">
@@ -208,6 +254,46 @@ function SpecialtyPage({ s }) {
       </section>
 
       <section className="section section-tint">
+        <div className="container">
+          <SectionHead
+            title={`Services we provide to ${lower} practices`}
+            lead="Use the full revenue cycle program or pick the pieces you need."
+          />
+          <CheckList
+            columns
+            items={[
+              `Eligibility and benefit checks for ${lower} visits`,
+              "Prior authorization for procedures, imaging and drugs",
+              `Certified coding for ${lower} services`,
+              "Scrubbed claim submission and payment posting",
+              "Denial analysis, appeals and resubmission",
+              "Accounts receivable follow up",
+              "Provider credentialing and payer enrollment",
+              "Patient statements and balance support",
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHead title={`Why ${lower} practices outsource billing`} />
+          <div className="benefit-grid">
+            {[
+              ["Specialty know how", `Billers and coders who work with ${lower} claims every day catch problems that a general team would miss.`],
+              ["Less administrative load", "Your staff spend less time on payer calls and rework and more time with patients."],
+              ["Steadier revenue", "Consistent follow up and clean submission shorten the path from visit to payment."],
+            ].map(([t, d]) => (
+              <div key={t}>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint">
         <div className="container faq-wrap">
           <SectionHead title={`${s.name} billing questions`} />
           <Faq items={specialtyFaqs(s.name)} />
@@ -252,6 +338,12 @@ function PostPage({ p }) {
         <div className="container narrow">
           <article className="prose prose-post">
             <p className="post-lead">{p.excerpt}</p>
+            {takeaways[p.slug] && (
+              <div className="takeaways">
+                <h3>Key takeaways</h3>
+                <CheckList items={takeaways[p.slug]} />
+              </div>
+            )}
             {p.body.map((b) => (
               <div key={b.h}>
                 <h2>{b.h}</h2>
