@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b2a4a"/><path d="M18 46V18h14a9 9 0 0 1 0 18H18" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M34 46l12-28" stroke="#2fb7b3" stroke-width="6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0C3559"/>
+      <stop offset="100%" stop-color="#051B30"/>
+    </radialGradient>
+    <linearGradient id="arcL" x1="30%" y1="15%" x2="30%" y2="85%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1D6FA5"/>
+    </linearGradient>
+    <linearGradient id="arcR" x1="70%" y1="15%" x2="70%" y2="85%">
+      <stop offset="0%" stop-color="#84CC16"/>
+      <stop offset="100%" stop-color="#2BB59B"/>
+    </linearGradient>
+    <linearGradient id="armT" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8CE052"/>
+      <stop offset="100%" stop-color="#34B883"/>
+    </linearGradient>
+    <linearGradient id="armR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22A8D8"/>
+      <stop offset="100%" stop-color="#26B8B0"/>
+    </linearGradient>
+    <linearGradient id="armB" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2196D3"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="armL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3CC7A6"/>
+      <stop offset="100%" stop-color="#26A9B5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Navy Square matching your original rx="14" -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- Left Cyan-Blue Swoosh -->
+  <path d="M 38 10.5 A 22 22 0 0 0 19 49.5 A 20 20 0 0 1 38 12.5 Z" fill="url(#arcL)"/>
+
+  <!-- Right Lime-Teal Swoosh -->
+  <path d="M 45 14.5 A 22 22 0 0 1 21.5 51.5 A 20 20 0 0 0 43.5 16.5 Z" fill="url(#arcR)"/>
+
+  <!-- Interlocking Medical Cross -->
+  <path d="M 30.5 16.5 L 34 16.5 L 34 30.5 L 26 30.5 L 26 21 A 4.5 4.5 0 0 1 30.5 16.5 Z" fill="url(#armT)"/>
+  <path d="M 30 26 L 43 26 A 4.5 4.5 0 0 1 47.5 30.5 L 47.5 34 L 30 34 Z" fill="url(#armR)"/>
+  <path d="M 30 30 L 38 30 L 38 43 A 4.5 4.5 0 0 1 33.5 47.5 L 30 47.5 Z" fill="url(#armB)"/>
+  <path d="M 16.5 30 L 34 30 L 34 38 L 21 38 A 4.5 4.5 0 0 1 16.5 33.5 Z" fill="url(#armL)"/>
+</svg>
