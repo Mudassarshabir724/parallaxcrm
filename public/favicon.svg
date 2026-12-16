@@ -1,1 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b2a4a"/><path d="M18 46V18h14a9 9 0 0 1 0 18H18" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M34 46l12-28" stroke="#2fb7b3" stroke-width="6" stroke-linecap="round"/></svg>
+<svg xmlns="http://w3.org" viewBox="0 0 64 64">
+  <defs>
+    <!-- Deep Navy Background -->
+    <radialGradient id="bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0B3359"/>
+      <stop offset="100%" stop-color="#04192E"/>
+    </radialGradient>
+
+    <!-- Left Crescent Gradient: Sky Cyan top -> Deep Royal Blue bottom-left -->
+    <linearGradient id="arcL" x1="55%" y1="12%" x2="22%" y2="82%">
+      <stop offset="0%" stop-color="#40C9FF"/>
+      <stop offset="45%" stop-color="#269CE8"/>
+      <stop offset="100%" stop-color="#1966B2"/>
+    </linearGradient>
+
+    <!-- Right Crescent Gradient: Lime Green top-right -> Mint/Emerald bottom -->
+    <linearGradient id="arcR" x1="78%" y1="22%" x2="32%" y2="86%">
+      <stop offset="0%" stop-color="#8EE050"/>
+      <stop offset="50%" stop-color="#45C982"/>
+      <stop offset="100%" stop-color="#35BC94"/>
+    </linearGradient>
+
+    <!-- Top Cross Arm: Lime Green top -> Emerald bottom -->
+    <linearGradient id="armT" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8DE252"/>
+      <stop offset="100%" stop-color="#37BA82"/>
+    </linearGradient>
+
+    <!-- Right Cross Arm: Bright Cyan left -> Teal right -->
+    <linearGradient id="armR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22A7E0"/>
+      <stop offset="100%" stop-color="#26B9B4"/>
+    </linearGradient>
+
+    <!-- Bottom Cross Arm: Cobalt Blue top -> Deep Blue bottom -->
+    <linearGradient id="armB" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2388D9"/>
+      <stop offset="100%" stop-color="#2364C7"/>
+    </linearGradient>
+
+    <!-- Left Cross Arm: Mint Teal left -> Aqua Teal right -->
+    <linearGradient id="armL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3BC8A4"/>
+      <stop offset="100%" stop-color="#28AEB8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Navy Square -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- 1. Left Continuous Tapered Crescent (Sharp tip at top-right to sharp tip at bottom-left) -->
+  <path d="M 39.5 11.2 A 22.2 22.2 0 0 0 18.8 50.2 A 20.4 20.4 0 0 1 39.5 11.2 Z" fill="url(#arcL)"/>
+
+  <!-- 2. Right Continuous Tapered Crescent (Sharp tip at upper-right to sharp tip at bottom-left) -->
+  <path d="M 45.2 14.2 A 22.2 22.2 0 0 1 21.5 52.2 A 20.4 20.4 0 0 0 45.2 14.2 Z" fill="url(#arcR)"/>
+
+  <!-- 3. Interlocking Medical Cross (Layered in exact clockwise weave order) -->
+  <!-- Top Arm (lime-to-green) -->
+  <path d="M 31 16 L 34 16 L 34 31 L 26 31 L 26 21 A 5 5 0 0 1 31 16 Z" fill="url(#armT)"/>
+
+  <!-- Right Arm (cyan-to-teal, overlaps Top Arm) -->
+  <path d="M 30 26 L 42 26 A 5 5 0 0 1 47 31 L 47 34 L 30 34 Z" fill="url(#armR)"/>
+
+  <!-- Bottom Arm (blue, overlaps Right Arm) -->
+  <path d="M 30 30 L 38 30 L 38 42 A 5 5 0 0 1 33 47 L 30 47 Z" fill="url(#armB)"/>
+
+  <!-- Left Arm (seafoam-to-teal, overlaps Bottom Arm & Top Arm) -->
+  <path d="M 17 30 L 34 30 L 34 38 L 22 38 A 5 5 0 0 1 17 33 Z" fill="url(#armL)"/>
+</svg>
